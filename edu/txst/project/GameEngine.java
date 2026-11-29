@@ -102,11 +102,17 @@ public class GameEngine {
 	/**
 	 * Attempts to move the player, respecting walls and directional tiles.
 	 * Successful moves update the counters and restore the previous tile.
+	 * Calls other than a single horizontal or vertical step are ignored.
 	 *
 	 * @param dRow Change in row (-1, 0, 1)
 	 * @param dCol Change in column (-1, 0, 1)
 	 */
 	public void movePlayer(int dRow, int dCol) {
+		if (!((dRow == 0 && (dCol == -1 || dCol == 1))
+				|| (dCol == 0 && (dRow == -1 || dRow == 1)))) {
+			return;
+		}
+
 		int targetRow = playerRow + dRow;
 		int targetCol = playerCol + dCol;
 		int targetCell = board.getCell(targetRow, targetCol);

@@ -36,6 +36,9 @@ Invalid movements are blocked without increasing the step counter.
 
 ## Getting Started
 
+Run these commands from the repository root (the folder containing `edu`).
+Use a JDK 17 or newer.
+
 ### Compile
 
 ```bash
@@ -48,7 +51,7 @@ javac edu/txst/project/*.java
 java edu.txst.project.MazeGUI
 ```
 
-Select **Game > Open** and choose a CSV level from the project directory.
+Select **Game > Open** and choose a CSV level from `edu/txst/project/`.
 
 ## Scoring
 
@@ -57,6 +60,11 @@ Score = (Coins * 5) - Steps
 ```
 
 The objective is to reach the exit while collecting coins and minimizing unnecessary movements.
+
+## Testing
+
+See [TESTING.md](../../../TESTING.md) for automated regression checks, manual
+checks, and verified winning routes.
 
 ## Documentation
 
